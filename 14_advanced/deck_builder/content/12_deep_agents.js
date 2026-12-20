@@ -55,7 +55,11 @@ module.exports = {
         code(
 `for round_number in range(1, MAX_ROUNDS + 1):
     critique = critic.with_structured_output(Critique).invoke(checklist + facts + reply)
+<<<<<<< HEAD
     if critique.score >= GOOD_ENOUGH:
+=======
+    if critique.score >= GOOD_ENOUGH or round_number == MAX_ROUNDS:
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
         break
     reply = writer.invoke(reply + "Rewrite it. Fix this: " + critique.fixes)`),
         code(
@@ -64,7 +68,14 @@ CRITIQUE 1  score 3/10 - wrong: delivered 20 November, so the return period is o
 DRAFT 2     "... the return period has passed, but your mouse is under the 6-month warranty.
              Reply with a photo and we ship a replacement within 3 working days."
 CRITIQUE 2  score 9/10 -> good enough, stop`, 8.5, "Our run"),
+<<<<<<< HEAD
         note(["The checklist is the key: the critic can only catch what the checklist asks for"]),
+=======
+        note([
+          "The checklist is the key: the critic can only catch what the checklist asks for",
+          "The last round only scores, never rewrites: the final reply has always been checked",
+        ]),
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
       ],
     },
     {
@@ -80,7 +91,12 @@ DOING 2   read_policy     -> Mouse: 7-day return period
 NEW PLAN  4 email Asha that a refund is not possible          <- refund step dropped
 DOING 4   send_email`, 8.5, "Our run: Asha wants her money back"),
         note([
+<<<<<<< HEAD
           "Without re-planning, the agent would have refunded a return the policy does not allow",
+=======
+          "Without re-planning, the agent would have tried a refund the policy does not allow",
+          "issue_refund also checks the dates itself: the model decides, the code enforces",
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
           "The tools read the real shop data from module 10: shop.db and the FAQ",
         ]),
       ],
@@ -103,7 +119,11 @@ DOING 4   send_email`, 8.5, "Our run: Asha wants her money back"),
       title: "Remembering Past Cases",
       demo: "python 12_3_episodic_memory.py",
       blocks: [
+<<<<<<< HEAD
         intro("The agent keeps 10 past shop tickets in ChromaDB\nFor a new question it recalls the 2 most similar, answers with their help, then stores the new case"),
+=======
+        intro("The agent keeps 10 past shop tickets in ChromaDB\nFor a new question it recalls the 2 most similar, answers, then stores it - unchecked (12_4 fixes that)"),
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
         table(["Long-term memory", "Like a person remembering ...", "In this module"], [
           ["Episodic", "what happened", "12_3: past tickets"],
           ["Semantic", "facts", "12_4: lessons"],
@@ -132,6 +152,10 @@ Q2  My mouse is 8 months old and has broken. Is it still under warranty?
           "**Knowing when to doubt:** the agent said \"one year\" just as confidently as a true fact",
           "So ask for a confidence score too, and check or hand over to a person when it is low",
           "Store only facts the judge confirmed - never the agent's own guesses",
+<<<<<<< HEAD
+=======
+          "This is not fine-tuning: the model does not change, the lesson is looked up each time",
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
         ]),
       ],
     },
@@ -143,14 +167,22 @@ Q2  My mouse is 8 months old and has broken. Is it still under warranty?
         table(["Extra", "Tool", "Why"], [
           ["To-do list", "write_todos", "Keeps track of a long task"],
           ["Files", "write_file, read_file", "Long notes stay out of the conversation"],
+<<<<<<< HEAD
           ["Sub-agents", "research", "Each question gets a fresh, empty context"],
+=======
+          ["Sub-agents", "research", "A fresh, empty context each; here one after another"],
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
           ["A detailed prompt", "MAIN_PROMPT", "Says how to use the other three"],
         ], [1.4, 1.6, 3.0], 10.5),
         code(
 `TO-DO     3 research questions | write report
 research  -> sub-agent: 2-3 web searches -> notes/1.md, notes/2.md, notes/3.md
 TO-DO     [x] [x] [x] | write report
+<<<<<<< HEAD
 read_file x 3 -> write_file report.md:  HP M190 (Rs. 489), Logitech M240 (Rs. 995), ...`, 8.5, "Our run: which budget wireless mice should our shop stock?"),
+=======
+read_file x 3 -> write_file report.md:  Logitech M185, TECKNET, Redragon M612, ...`, 8.5, "Our run: which budget wireless mice should our shop stock?"),
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
       ],
     },
     {
@@ -162,6 +194,10 @@ read_file x 3 -> write_file report.md:  HP M190 (Rs. 489), Logitech M240 (Rs. 99
         { type: "text", size: 11, italic: true, align: "center", text: "not good enough? plan again" },
         note([
           "Use each extra only when the task needs it: every one costs more model calls",
+<<<<<<< HEAD
+=======
+          "A simple question: one LLM call; a data lookup: a tool agent; a long, open task: a deep agent",
+>>>>>>> 3991edd9fdd9f51d3b45e8d9dba672f08b060738
           "Keep safety limits: MAX_ROUNDS = 3 in 12_1, at most 6 steps in 12_2, max_steps = 20 in 12_5",
           "Store only checked facts in memory, so mistakes are not remembered as truth",
         ]),
