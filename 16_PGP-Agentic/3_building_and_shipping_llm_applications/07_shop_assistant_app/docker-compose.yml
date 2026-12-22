@@ -1,0 +1,26 @@
+# Two containers that work together:  browser -> frontend (8501) -> backend (8000)
+# Run from this folder:  docker compose up --build      then open http://localhost:8501
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend.Dockerfile
+    env_file: ../../../.env          # the repo's .env with OPENAI_API_KEY - never copied into the image
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      retries: 5
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8000   # containers find each other by service name
+    ports:
+      - "8501:8501"
+    depends_on:
+      backend:
+        condition: service_healthy

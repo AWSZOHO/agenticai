@@ -64,7 +64,7 @@ desktop.ini
 # Node dependencies (e.g. tools/deck_builder - restore with npm install)
 node_modules/
 
-# Runtime checkpoints written by 16_PGP-Agentic/code/session_7/7_6_maf_loan_pipeline_checkpoints.py
+# Runtime checkpoints written by 16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_7/7_6_maf_loan_pipeline_checkpoints.py
 loan_checkpoints/
 
 # 14_advanced demo run output (recreated by the scripts themselves)
@@ -74,3 +74,17 @@ loan_checkpoints/
 
 # Module 11 demos write their output here
 14_advanced/11_mcp_advanced/reports/
+
+# 16_PGP-Agentic course 3 demo run output (recreated by the scripts themselves)
+16_PGP-Agentic/3_building_and_shipping_llm_applications/02_vector_databases/chroma_db/
+16_PGP-Agentic/3_building_and_shipping_llm_applications/01_embeddings/faq_map.png
+16_PGP-Agentic/3_building_and_shipping_llm_applications/06_multimodal/*.png
+16_PGP-Agentic/3_building_and_shipping_llm_applications/06_multimodal/*.mp3
+16_PGP-Agentic/3_building_and_shipping_llm_applications/10_fine_tuning/shop_style_train.jsonl
+16_PGP-Agentic/3_building_and_shipping_llm_applications/10_fine_tuning/shop_style_adapter/
+16_PGP-Agentic/3_building_and_shipping_llm_applications/10_fine_tuning/shop_router_adapter/
+16_PGP-Agentic/3_building_and_shipping_llm_applications/10_fine_tuning/_lora_scratch/
+
+# 16_PGP-Agentic course 4 demo run output (recreated by the scripts themselves)
+16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_4/routing_graph.png
+16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_9/deep_research_output/

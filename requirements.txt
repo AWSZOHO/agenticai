@@ -16,7 +16,7 @@ crewai==0.203.2
 autogen-agentchat==0.7.5
 autogen-ext[openai]==0.7.5
 autogen-ext[anthropic]==0.7.5
-# Microsoft Agent Framework (AutoGen successor), used by 16_PGP-Agentic/code/session_7/7_1-7_9, 7_13.
+# Microsoft Agent Framework (AutoGen successor), used by 16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_7/7_1-7_9, 7_13.
 # Its MCP client (MCPStdioTool) needs mcp>=2.2, which conflicts with openai-agents (mcp<2) below - not usable here.
 agent-framework-core==1.26.0
 agent-framework-openai==1.18.2
@@ -74,9 +74,10 @@ faiss-cpu==1.14.3
 qdrant-client==1.18.0
 pinecone==9.1.0
 sentence-transformers==5.6.0
-rank-bm25==0.2.2  # BM25 keyword retriever used by 17_problems/RAG/1_pdf_headers_footers_cleanup.py and 16_PGP-Agentic/code/session_8/8_6_hybrid_search.py
+rank-bm25==0.2.2  # BM25 keyword retriever used by 17_problems/RAG/1_pdf_headers_footers_cleanup.py and 16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/code/session_8/8_6_hybrid_search.py
 llama-index==0.14.23
 llama-index-vector-stores-chroma==0.5.5
+llama-index-embeddings-huggingface==0.9.0  # free local embeddings for LlamaIndex (16_PGP-Agentic/3_building_and_shipping_llm_applications/05_*)
 umap-learn==0.5.12
 psycopg[binary]==3.3.9  # Postgres + pgvector driver for 14_advanced/19_capstone/docassist
 

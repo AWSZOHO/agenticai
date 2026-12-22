@@ -1,0 +1,8 @@
+{
+  "name": "pgp-agentic-deck",
+  "private": true,
+  "description": "Builds ../Autonomous AI Systems and Multi-Agent Orchestration.pptx with the shared engine in tools/deck_builder (see README.md)",
+  "scripts": {
+    "build": "node ../../../tools/deck_builder/build.js ."
+  }
+}
