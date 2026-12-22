@@ -1,0 +1,5 @@
+# Treat these as binary so line-ending conversion never touches them
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
