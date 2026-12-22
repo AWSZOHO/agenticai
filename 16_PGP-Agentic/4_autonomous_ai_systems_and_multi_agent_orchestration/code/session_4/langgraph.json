@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "shop_support": "./4_3_routing_graph.py:app"
+  },
+  "env": "../../../../.env"
+}

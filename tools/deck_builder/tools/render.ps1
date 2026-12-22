@@ -1,5 +1,5 @@
 # Renders every slide of a deck to PNG through PowerPoint, for visual QA after a build.
-#   powershell -ExecutionPolicy Bypass -File tools\deck_builder\tools\render.ps1 -Deck 16_PGP-Agentic\PGP_Agentic_AI.pptx -OutDir out_png
+#   powershell -ExecutionPolicy Bypass -File tools\deck_builder\tools\render.ps1 -Deck "14_advanced\Agentic AI - Advanced Engineering.pptx" -OutDir out_png
 param(
   [Parameter(Mandatory = $true)][string]$Deck,
   [Parameter(Mandatory = $true)][string]$OutDir,

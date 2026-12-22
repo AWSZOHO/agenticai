@@ -4,11 +4,12 @@ Builds the course decks from slide content written as JavaScript data. These dec
 
 | Deck folder | Writes | Content |
 |---|---|---|
-| `16_PGP-Agentic/deck_builder/` | `16_PGP-Agentic/PGP_Agentic_AI.pptx` | one file per session |
+| `16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/deck_builder/` | `16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/Autonomous AI Systems and Multi-Agent Orchestration.pptx` | one file per session |
+| `16_PGP-Agentic/3_building_and_shipping_llm_applications/deck_builder/` | `16_PGP-Agentic/3_building_and_shipping_llm_applications/Building and Shipping LLM Applications.pptx` | one file per session |
 | `14_advanced/deck_builder/` | `14_advanced/Agentic AI - Advanced Engineering.pptx` | one file per module |
 | `14_advanced/19_capstone/docassist/deck_builder/` | `14_advanced/19_capstone/docassist/docassist.pptx` | one file per part of the capstone |
 
-Both decks share one design: navy text, coral accent, teal secondary, Calibri, pale cards, icons in coloured
+All these decks share one design: navy text, coral accent, teal secondary, Calibri, pale cards, icons in coloured
 circles, and a DEMO bar on every content slide naming the script to run. They have no speaker notes and no
 footers. The `.pptx` files are generated, so edit the content files: manual edits in PowerPoint are lost on the
 next build.
@@ -19,7 +20,7 @@ next build.
 cd tools/deck_builder
 npm install                 # once: pptxgenjs, react-icons, sharp (pinned in package.json)
 
-cd ../../14_advanced/deck_builder      # or 16_PGP-Agentic/deck_builder
+cd ../../14_advanced/deck_builder      # or 16_PGP-Agentic/4_autonomous_ai_systems_and_multi_agent_orchestration/deck_builder
 npm run build                          # writes the deck named in deck.config.js
 npm run build -- --only 07             # just one content file (07_….js), for quick checks
 npm run build -- --out test.pptx       # write somewhere else
@@ -96,8 +97,8 @@ For a second example on the same side, add `{ type: "heading", text }` (gold-und
 To match hand-made slides: `{ type: "callout", style: "note", text }` is the cream note box, and a table takes
 `headColor: "orange"` (or any theme key or hex colour) for its header row.
 The build warns when a column runs into the takeaway box. A deck can put the same gold bar under every
-content-slide title with `titleUnderline: true` in its `deck.config.js` (the Advanced deck does; the PGP deck
-doesn't). Image slides placed with `box` keep their hand-made layout and get no underline.
+content-slide title with `titleUnderline: true` in its `deck.config.js` (the Advanced and PGP course 3 decks do;
+the PGP course 4 deck doesn't). Image slides placed with `box` keep their hand-made layout and get no underline.
 
 - In text, `**bold**` is bold and `` `code` `` is shown in the code font.
 - Icon names come from [react-icons](https://react-icons.github.io/react-icons/) (`Fa…` = Font Awesome 6,
